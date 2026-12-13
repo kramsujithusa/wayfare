@@ -1,0 +1,286 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Verified traveller account profile stored privately per authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Display name of the traveller."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Verified email address of the traveller."
+        },
+        "homeAirport": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10,
+          "description": "Optional IATA airport code."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["uid", "name", "email", "createdAt", "updatedAt"]
+    },
+    "SavedTrip": {
+      "title": "SavedTrip",
+      "description": "Budget flight and hostel route tracked by a verified user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the trip owner."
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Target city or country."
+        },
+        "originAirport": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 10,
+          "description": "Departure IATA airport code."
+        },
+        "maxFlightUsd": {
+          "type": "number",
+          "description": "Target maximum round-trip flight budget in USD."
+        },
+        "maxHostelUsd": {
+          "type": "number",
+          "description": "Target maximum hostel nightly rate in USD."
+        },
+        "targetMonth": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional target travel window."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional flight or hostel notes."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["planning", "booked"],
+          "description": "Trip booking state."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the trip was saved."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the trip was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "destination",
+        "originAirport",
+        "maxFlightUsd",
+        "maxHostelUsd",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Contact inquiry submitted through the Contact page form.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Sender full name."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 254,
+          "description": "Sender email address."
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000,
+          "description": "Contact inquiry message text."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "resolved"],
+          "description": "Triage status managed by the project admin."
+        },
+        "submittedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Optional Firebase Auth UID if submitted while signed in."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the contact message was submitted."
+        }
+      },
+      "required": ["name", "email", "message", "createdAt"]
+    },
+    "KnowledgeDoc": {
+      "title": "KnowledgeDoc",
+      "description": "Metadata for an admin-uploaded Dubai or Singapore travel PDF document.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "fileName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "destinationScope": {
+          "type": "string",
+          "enum": ["dubai", "singapore", "both"]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "chunkCount": {
+          "type": "number"
+        },
+        "uploadedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "fileName",
+        "destinationScope",
+        "summary",
+        "chunkCount",
+        "uploadedByUid",
+        "createdAt"
+      ]
+    },
+    "KnowledgeChunk": {
+      "title": "KnowledgeChunk",
+      "description": "Indexed text and vector embedding chunk extracted from a travel knowledge PDF.",
+      "type": "object",
+      "properties": {
+        "docId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "docTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "sectionTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 150
+        },
+        "destinationTag": {
+          "type": "string",
+          "enum": ["dubai", "singapore", "both"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "embedding": {
+          "type": "array"
+        },
+        "uploadedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "docId",
+        "docTitle",
+        "sectionTitle",
+        "destinationTag",
+        "text",
+        "embedding",
+        "uploadedByUid",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile documents owned by the verified user or readable by the project admin."
+    },
+    "/users/{userId}/trips/{tripId}": {
+      "schema": { "$ref": "#/entities/SavedTrip" },
+      "description": "Private budget flight and hostel routes saved by each verified user."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact form submissions writable by visitors and triaged solely by the project admin."
+    },
+    "/knowledgeDocs/{docId}": {
+      "schema": { "$ref": "#/entities/KnowledgeDoc" },
+      "description": "Public Dubai and Singapore travel PDF metadata managed solely by the project admin."
+    },
+    "/knowledgeChunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/KnowledgeChunk" },
+      "description": "Indexed travel guide text chunks and embeddings used for Travel Assistant RAG retrieval."
+    }
+  }
+}

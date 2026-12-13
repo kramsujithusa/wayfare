@@ -1,0 +1,6 @@
+{
+  "name": "Wayfare",
+  "description": "Budget travel companion for finding cheap flights and hostels worldwide.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
